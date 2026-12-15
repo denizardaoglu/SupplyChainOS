@@ -1,0 +1,7 @@
+SupplyChainOS · 7 günlük transfer karşılaştırması
+Yeniden çalıştırma: python karsilastir.py SupplyChainOS.sqlite3 sonuc
+Dönem: 31 Ekim 2025 kapanışından karar verilerek 1 Kasım–31 Aralık sevkiyatları ölçülür. İlk CSV günü hazırlık satırıdır.
+referans: kayıtlı satın alma teslimatları ve normal transfer talimatları.
+ek_transfer: yalnızca 14 günlük ortalama ile ek uyarı oluştuğunda bir günlük rotadan uygun miktarı gönderir.
+yedi_gun: aynı aday miktar için kaynak ve hedef depoda yedi günlük açık paket-günü hesaplar. Hedef depoda bekleme yükü azalır ve kaynakta artmazsa ek transferi başlatır. Projeksiyonda o tarihe kadar kesinleşmiş müşteri siparişleri, 14 günlük geçmiş talep ortalaması (yukarı yuvarlanır), açık satın almalardaki o gün bilinen teslim tarihleri ve yoldaki transferler kullanılır. Henüz verilmemiş satın alma siparişleri projeksiyona eklenmez. Kural aday miktarı değerlendirir; farklı miktarlar ve iki günlük rotalar taranmaz.
+Her kolda eski açık siparişler önce sevk edilir. Gün sonundaki açık miktarlar günler boyunca toplanınca açık paket-gün elde edilir. Taşıma maliyetinde aynı gün ve aynı rotadaki ürünlere tek sabit ücret uygulanır. Karar aşamasında parasal gecikme cezası kullanılmaz. Kaynak dosyası önce incelenmiş sentetik dönemin verileridir; sonuçlar karşılaştırmalı geriye dönük simülasyondur.

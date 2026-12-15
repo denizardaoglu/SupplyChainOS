@@ -1,0 +1,9 @@
+SupplyChainOS · 1 Kasım – 31 Aralık 2025
+İlk karar 31 Ekim kapanışında verilir. CSV'deki 31 Ekim hazırlık satırında müşteri sevki ve talep ölçülmez. Taşıma maliyeti karar penceresindeki gün sonu sevkiyatlarına aittir.
+Çalıştırma: python karsilastir.py SupplyChainOS.sqlite3 sonuc
+Girdi, daha önce üretilen sentetik veri paketindeki SQLite dosyasıdır.
+
+Referans kolunda başlangıç bakiyeleri, gerçekleşen tedarik girişleri, kayıtlı normal transfer talimatları ve müşteri talepleri kullanılır. Her gün önce bekleyen siparişler, sonra yeni talep karşılanır. Referansta 5.856 gözlemin kapanış stokları, açık miktarları ve zamanında sevk miktarları tarihi kayıtlarla karşılaştırılır.
+İkinci kolda normal hareketlere ek olarak yalnızca 14 günlük tahminin fazladan ürettiği uyarılar yeniden hesaplanır. Bir günlük rotada aynı üründen ertesi sabaha varacak ek sevkiyat denenir. Kaynak stokundan geçmiş açık ve bilinen ertesi gün talebi ile son 14 günlük ortalamanın üst tam sayısından büyük olanı ayrılır. Bugünkü çıkış ve ertesi sabah giriş iki deponun sonraki tüm hesaplarına yansır. Bu deneyde satın alma kararları yeniden optimize edilmez. Normal transferler mevcut stokla sınırlandırılır.
+Gün sonunda beklenen tedarik mevcut tarihe kadar bildirilen güncellemeleri ve alınmış miktarı kullanır. Gerçekleşmiş teslimat bilgisi stok hesabına teslim günü girer.
+Açık paket-gün her günün sonunda bekleyen miktarların toplamıdır. İki gün boyunca açık kalan bir paket iki paket-gün sayılır. Taşıma TL tutarları sentetiktir. Aynı rota ve gündeki ürünler birleştirilir; sabit ücret bir kez alınır.
