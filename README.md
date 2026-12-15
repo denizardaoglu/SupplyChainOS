@@ -19,11 +19,19 @@
 - `data/`: Sentetik veri üretici (`uret.py`) ve tutarlılık doğrulayıcı (`kontrol.py`)
 - `sql/`: Kesin sipariş ve 14 günlük tahmin tabanlı erken uyarı SQL sorguları
 - `experiments/`: Kasım–Aralık 2025 alarm isabeti ve 1/7 günlük kronolojik transfer simülasyonu deneyleri
-- `backend/`: FastAPI + SQLAlchemy tabanlı karar destek servisi *(geliştirme aşamasında)*
-- `tests/`: Kabul senaryoları ve stok korunumu testleri *(geliştirme aşamasında)*
+- `backend/`: FastAPI + SQLAlchemy tabanlı karar destek servisi
+- `tests/`: Kabul senaryoları ve stok korunumu testleri
 
 ## Hızlı Başlangıç (Veriyi Yeniden Üretme ve Doğrulama)
 ```bash
 python data/uret.py data/uretilen
 python data/kontrol.py data/uretilen/SupplyChainOS.sqlite3
 ```
+
+## Karar Destek API'sini ve Testleri Çalıştırma
+```bash
+pip install -r requirements.txt
+python -m pytest -v
+uvicorn backend.main:app --reload
+```
+Sunucu açıldıktan sonra interaktif arayüz için tarayıcıda `http://127.0.0.1:8000/docs` adresini açabilirsiniz.
