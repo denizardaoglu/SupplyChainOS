@@ -23,7 +23,7 @@ SupplyChainOS, operasyonel stok yönetimi ile talep tahminini tek bir çatı alt
 - **FR-02 (Stok Ayırma ve Açık Tespiti):** Mevcut kullanılabilir stok siparişe ayrılır; yetersiz miktar stok açığı olarak işaretlenir.
 - **FR-03 (Çözüm Simülasyonu):** Sistem transfer, satın alma ve mevcut akışı bekleme seçeneklerini önce zamanında karşılama, ardından toplam maliyet ve kaynak depo güvenliği kriterleriyle karşılaştırır.
 - **FR-04 (Erken Stok Uyarısı):** Günlük talep tahmini, kesin siparişler ve yoldaki teslimatlar üzerinden `max(tahmin, kesin_sipariş)` kuralıyla olası açıkları önceden bildirir.
-- **FR-05 (Otomatik / Onaylı Karar Akışı):** Yalnızca yönetici limitlerine uyan ve kaynak depoyu riske atmayan transferler otomatik başlatılabilir; diğer planlar gerekçeli olarak karar vericiye sunulur.
+- **FR-05 (Otomatik / Onaylı Karar Akışı):** Bir transfer yalnızca şu koşulların tümü sağlanırsa otomatik başlatılır: (1) açık kesin siparişten kaynaklanır, (2) transfer ihtiyaç tarihine yetişir, (3) rotanın miktar ve maliyet limitleri aşılmaz, (4) kaynak depoda taahhütler ve güvenlik stoku korunur. Tahmine dayalı açıklar ve diğer tüm planlar, "mevcut akışı bekle" seçeneğiyle birlikte gerekçeli olarak karar vericiye sunulur.
 - **FR-06 (Tedarik ve Transfer Takibi):** Onaylanan plan adımları satın alma emri veya transfer emrine dönüşür; gönderim ve teslim alma ile stok güncellenir.
 - **FR-07 (Sansürsüz Talep Tahmini):** Tahmin modelleri fiilî sevkiyatı değil, müşterilerin talep ettiği gerçek miktarı öğrenir.
 - **FR-08 (Parametre Yönetimi):** Tedarikçi fiyatları, teslim süreleri, rota maliyetleri ve güvenlik stoku limitleri güncellenebilir.
@@ -36,7 +36,15 @@ SupplyChainOS, operasyonel stok yönetimi ile talep tahminini tek bir çatı alt
 - **NFR-03 (İzlenebilirlik):** Tüm stok hareketleri ve simülasyon kararları değiştirilemez zaman damgalı kayıtlarla saklanır.
 - **NFR-04 (Tekrarlanabilirlik / Idempotency):** Aynı uyarı veya tahminin gün içinde tekrar çalışması mükerrer transfer/satın alma emri üretmez.
 
-## 1.5 Kullanım Senaryoları (Use Case)
+## 1.5 İptal ve Gecikme Kuralları
+| Durum | Sistem Davranışı |
+|---|---|
+| Sipariş sevk öncesi iptal edilirse | Ayrılmış stok serbest bırakılır, ilgili açık yeniden hesaplanır. |
+| Transfer gönderim öncesi iptal edilirse | Kaynak depodaki ayırma kaldırılır, açık yeniden değerlendirilir. |
+| Transfer gönderildikten sonra | İptal edilemez; teslim alınana kadar "Yolda" veya "Gecikti" durumunda kalır. |
+| Transfer veya tedarik gecikirse | Beklenen tarih güncellenir, erken uyarı aynı gün yeniden hesaplanır. |
+
+## 1.6 Kullanım Senaryoları (Use Case)
 
 ```mermaid
 flowchart LR
