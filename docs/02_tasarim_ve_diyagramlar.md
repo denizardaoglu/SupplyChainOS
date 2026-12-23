@@ -1,6 +1,6 @@
 # 2. Sistem Tasarımı, Diyagramlar ve Ön Deney Bulguları
 
-## 2.1 Birleşik Veri Modeli (ER Diyagramı — 18 Tablo)
+## 2.1 Veri Modeli (ER Diyagramı — 18 Tablo)
 
 ```mermaid
 erDiagram
@@ -47,7 +47,7 @@ erDiagram
 ```
 
 ## 2.2 Veri Akış Diyagramı (DFD — Seviye 1)
-Tüm dış aktörler ve kalıcı veri depoları (`D1`–`D5`) dahil edilerek dengelenmiştir:
+Sistemin dış aktörleri, temel süreçleri (1.0–5.0) ve kalıcı veri depoları (D1–D5) arasındaki veri akışı aşağıda gösterilmektedir:
 
 ```mermaid
 flowchart TD
@@ -107,7 +107,7 @@ flowchart TD
 ## 2.3 Kritik İş Akışları (Aktivite Diyagramları)
 
 ### Erken Stok Uyarısı (Tam Planlama Penceresi)
-İlk açık gününde durmak yerine tüm planlama penceresi (7 gün) taranır; böylece hem **ilk açık günü (aciliyet)** hem **toplam açık miktarı** hesaplanır ve açık kapandıysa mevcut uyarı otomatik kapatılır.
+Erken uyarı mekanizması 7 günlük planlama penceresinin tamamını tarayarak hem ilk açık gününü (aciliyet) hem de pencere boyunca oluşacak toplam açık miktarını hesaplar; mevcut bir açık kapandığında ilgili uyarıyı otomatik olarak kapatır.
 
 ```mermaid
 flowchart TD
@@ -126,7 +126,7 @@ flowchart TD
     J -->|Hayır| L["Varsa eski açık uyarıyı 'Çözüldü' olarak kapat"]
 ```
 
-### Transfer Yaşam Döngüsü (MVP Tam Teslimat)
+### Transfer Yaşam Döngüsü
 ```mermaid
 flowchart LR
     A["Transfer Emri Oluşturuldu"] --> B["Kaynak Depoda Stok Ayrıldı"]
@@ -136,7 +136,7 @@ flowchart LR
 
 ## 2.4 Uygulama Mimarisi
 - **Backend:** Python + FastAPI (modüler monolit: `sipariş/stok`, `tahmin/uyarı`, `simülasyon/karar`).
-- **Veritabanı Katmanı:** SQLAlchemy ORM — sentetik veri seti ve hızlı demo için **SQLite**, canlı çok kullanıcılı senaryo ve eşzamanlı stok kilitleme (`NFR-01`) için **PostgreSQL** uyumlu tasarım.
+- **Veritabanı Katmanı:** SQLAlchemy ORM katmanı üzerinden **SQLite** veritabanı kullanılmaktadır. ORM soyutlaması sayesinde veri erişim katmanı standart SQL işlemleriyle yürütülür ve kritik stok güncellemeleri atomik işlemler (transaction) içinde korunur (NFR-01).
 - **Tetikleme Modeli:** Talep tahmini günlük toplu (batch), stok açığı hesabı ise yeni sipariş veya teslim tarihi güncellemesinde olay bazlı (event-driven) çalışır.
 
 ## 2.5 Sentetik Veri ve Doğrulanmış Ön Deney Bulguları (Kasım–Aralık 2025 Test Dönemi)
@@ -164,6 +164,6 @@ flowchart LR
 | 7 günlük kontrolle ek transfer | 38 | 11.485 | 4.036 | 11.180 TL |
 
 ### Temel Tasarım Çıkarımları
-1. **Otomatik yerine "Karşılaştırmalı Öneri":** 7 günlük ufuk kontrolü gereksiz ek transferi %84 azaltmış (237 → 38 paket), ancak 14 günlük düz ortalamaya dayalı otomatik transfer mevcut akışı yenememiştir. Bu nedenle tahmine dayalı öneriler karar vericiye *"Transfer et vs. Mevcut akışı bekle"* karşılaştırmasıyla sunulacaktır.
+1. **Karşılaştırmalı Öneri Yaklaşımı:** 7 günlük ufuk kontrolü gereksiz ek transferi %84 azaltmış (237 → 38 paket), ancak 14 günlük düz ortalamaya dayalı otomatik transfer mevcut akışı yenememiştir. Bu nedenle tahmine dayalı öneriler karar vericiye *"Transfer et vs. Mevcut akışı bekle"* karşılaştırmasıyla sunulacaktır.
 2. **ML Tahmininin Gerekçesi:** 14 günlük düz ortalama, haftanın günü desenini (Pazartesi/Cuma zirveleri) ve sıfır talep günlerini (%52) öğrenemediği için 207 yanlış alarm üretmiştir. Bir sonraki aşamada makine öğrenmesi modelleri (Random Forest / Gradient Boosting) bu yanlış alarm yükünü düşürmek için değerlendirilecektir.
 3. **Premium Kahve Fırsatı:** Mevcut baz politikada PR grubunda hizmet düzeyi %80,9 ile en düşüktür; PR açığı oluşan anların %91,5'inde başka bir depoda en az 10 paket stok bulunması karar destek motorunun en yüksek iyileştirme potansiyelini göstermektedir.

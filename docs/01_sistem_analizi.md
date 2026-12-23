@@ -10,14 +10,13 @@ SupplyChainOS, 4 bölgesel depo (**İzmir**, **İstanbul Avrupa**, **İstanbul A
 - **Talep dinamikleri:** Hafta içi (özellikle Pazartesi ve Cuma) talep yükselir, günlerin yaklaşık yarısında sıfır talep görülür (aralıklı talep) ve yaz aylarında (Haziran–Ağustos) soğuk demleme ürünlerinde mevsimsel artış yaşanır.
 - **Temel karar ikilemi:** Bir depoda stok açığı oluştuğunda veya öngörüldüğünde; başka bir depodan transfer mi yapılmalı, tedarikçiden yeni satın alma mı geçilmeli, yoksa mevcut teslimat mı beklenmeli?
 
-## 1.2 MVP Kapsam Kararı
+## 1.2 Sistem Kapsamı ve Temel Tasarım İlkeleri
+SupplyChainOS, operasyonel stok yönetimi ile talep tahminini tek bir çatı altında toplayan sade ve tutarlı bir mimari üzerine kuruludur:
 
-| Bileşen | MVP Yaklaşımı | Korunan Akademik Değer |
-|---|---|---|
-| Roller | `KULLANICI.rol` sabit alan (Satış, Depo, Satın Alma, Yönetici) | Rol ve depo bazlı yetkilendirme korunur. |
-| Muadil Ürünler | `URUN.muadil_urun_id` + sipariş kaleminde `muadil_kabul` (Evet/Hayır) | Talep geçmişi yine müşterinin orijinal isteğini kaydeder (sansürsüz talep). |
-| Otomatik Transfer Kuralları | Limitler doğrudan `TRANSFER_ROTASI` üzerinde tutulur | Rota bazlı miktar/maliyet eşikleri korunur. |
-| Sevkiyat ve Mal Kabul | Canlı uygulamada tam sevkiyat ve tam mal kabul (kısmi teslimat veri setinde mevcut, canlı MVP'de gelecek çalışma) | Fiziksel + ayrılmış + yoldaki stok korunumu testi bozulmaz. |
+- **Rol ve Depo Bazlı Yetkilendirme:** Kullanıcılar `KULLANICI.rol` alanında tanımlanan dört rolden (Satış, Depo, Satın Alma, Yönetici) birine atanır ve işlemlerini kendi rolleri ile sorumlu oldukları depo kapsamında gerçekleştirir.
+- **Muadil Ürün ve Sansürsüz Talep Kaydı:** Muadil ürün ilişkisi `URUN.muadil_urun_id` alanında, müşterinin muadil tercihi ise sipariş kalemindeki `muadil_kabul` (Evet/Hayır) alanında tutulur. Muadil ürün sevk edilse dahi talep geçmişi müşterinin başlangıçta istediği orijinal ürün üzerinden kaydedilir.
+- **Otomatik Transfer Limitleri:** Depolar arası otomatik transfer kuralları ile rota bazlı miktar ve maliyet eşikleri doğrudan `TRANSFER_ROTASI` tablosu üzerinde yönetilir.
+- **Tam Sevkiyat ve Stok Korunumu:** Uygulama içi sevkiyat ve mal kabul süreçleri tam teslimat esasına göre işlenir. Tüm sipariş, transfer ve teslimat adımlarında fiziksel, ayrılmış ve yoldaki stok toplamının korunumu temel tutarlılık kuralı olarak uygulanır.
 
 ## 1.3 Fonksiyonel Gereksinimler (FR)
 - **FR-01 (Sipariş Kaydı):** Satış sorumlusu kafe adına sipariş oluşturur; sistem adrese göre sorumlu depoyu atar.
@@ -32,7 +31,7 @@ SupplyChainOS, 4 bölgesel depo (**İzmir**, **İstanbul Avrupa**, **İstanbul A
 - **FR-10 (Muadil Onayı):** Müşterinin standart kahve muadilini kabul etmesi durumunda stok ayırma ve simülasyon güncellenir.
 
 ## 1.4 Fonksiyonel Olmayan Gereksinimler (NFR)
-- **NFR-01 (Eşzamanlılık ve Stok Tutarlılığı):** Eşzamanlı siparişlerde aynı stok iki kez ayrılamaz (PostgreSQL satır kilitleme / `SELECT ... FOR UPDATE`).
+- **NFR-01 (Eşzamanlılık ve Stok Tutarlılığı):** Eşzamanlı sipariş ve stok hareketlerinde aynı stok iki kez ayrılamaz; kritik stok güncellemeleri atomik veri tabanı işlemleri (transaction) içinde yürütülür.
 - **NFR-02 (Yetkilendirme):** Kullanıcılar yalnızca kendi rollerinin ve atandıkları deponun işlemlerini yapabilir.
 - **NFR-03 (İzlenebilirlik):** Tüm stok hareketleri ve simülasyon kararları değiştirilemez zaman damgalı kayıtlarla saklanır.
 - **NFR-04 (Tekrarlanabilirlik / Idempotency):** Aynı uyarı veya tahminin gün içinde tekrar çalışması mükerrer transfer/satın alma emri üretmez.

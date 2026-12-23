@@ -36,10 +36,10 @@ Zamanında sevk oranı, toplam zamanında sevkin toplam talebe bölümüdür. Ge
 | Tablolar | İçerik ve bağlantı |
 | --- | --- |
 | depolar, kafeler | İzmir, Ankara, İstanbul Avrupa ve İstanbul Anadolu. Her kafe depo_kodu ile hizmet veren depoya bağlıdır. |
-| urunler, tedarikciler, muadiller | 6 premium, 6 standart kahve ve 12 sarf ürünü. T1 premium kahveyi 6 günde, T2 standart kahveyi 2 günde sağlar. T3 için 3 gün varsayılmıştır. 6 yönlü ürün eşlemesi muadil senaryolarında kullanılabilir. |
+| urunler, tedarikciler, muadiller | 6 premium, 6 standart kahve ve 12 sarf ürünü. T1 premium kahveyi 6 günde, T2 standart kahveyi 2 günde, T3 ise sarf ürünlerini 3 günde sağlar. 6 yönlü ürün eşlemesi muadil senaryolarında kullanılabilir. |
 | rotalar | Kaynak ve hedefi farklı 12 yönlü rota. Maliyet = sabit ücret + miktar × paket başı ücret. Varış süresi takvim günüdür. |
 | siparisler, siparis_kalemleri | Başlıkta kafe, sisteme kayıt zamanı ve istenen teslim tarihi yer alır. Kalemler siparis_id ile başlığa bağlanır. |
-| sevkiyatlar | Sipariş kalemine bağlı fiilî müşteri sevkleri. Bir kalem, stok yeterli olduğunda birden fazla günde tamamlanabilir. |
+| sevkiyatlar | Sipariş kalemine bağlı fiilî müşteri sevkleri. Bir kalem, stok başlangıçta yetersiz kaldığında (yeni stok geldikçe) birden fazla günde tamamlanabilir. |
 | satin_almalar, teslimat_guncellemeleri, mal_kabul | Her alım tek ürün kalemidir. Alım kimliği ilk taahhüdü, sonradan bildirilen tarih değişikliklerini ve bir veya daha çok fiilî kabulü bağlar. Tedarikçi ve fiyat urunler üzerinden bulunur. |
 | transferler, transfer_kabulleri | Transferin çıkışı, yönü, miktarı, maliyeti ve beklenen varışı ile gerçekleşen kabul tarihi. Transferler aynı ürün kodu üzerinden gerçekleşir. |
 
@@ -49,7 +49,7 @@ Talep stoktan bağımsız üretilmiştir. Dört kafe profili düzenli hafta içi
 
 Günlük işleyişte sabah kabulleri, müşteri sevki ve gün sonunda ikmal sırası izlenir. Eski açık siparişler önce karşılanır. Açık miktar ve donör depodaki stok payı uygunsa transfer denenir. Satın alma politikası son en fazla 14 günün talebini, eldeki stoğu, yoldaki miktarı ve açık siparişleri kullanır. Bazı satın almalarda gecikme bildirimi ve kısmi teslimat vardır. Yıl sonunu aşan beklenen teslimatların fiilî kabulü gözlem dönemi dışındadır.
 
-Sevkiyatlar bu örnek politikanın sonuçlarıdır. Talep satırları, ürün kataloğu ve rotalar farklı karar yöntemlerini aynı koşullarda sınamak için yeniden kullanılabilir. Muadil kataloğu tasarım girdisidir. Bu sürümde müşteri muadil onayları, kullanıcı kayıtları ve simülasyon seçimleri üretilmemiştir. Tarihsel sevkler istenen ürün üzerinden yapılmıştır. Farklı politikaları karşılaştırırken her politikanın kendi stok, açık sipariş, satın alma ve transfer akışını ayrı yürüt.
+Sevkiyatlar bu örnek politikanın sonuçlarıdır. Talep satırları, ürün kataloğu ve rotalar farklı karar yöntemlerini aynı koşullarda sınamak için yeniden kullanılabilir. Muadil kataloğu sistem tasarımına doğrudan girdi olarak yer alır. Bu veri seti tarihsel talep, stok, tedarik ve transfer kayıtlarını kapsar; kullanıcı hesapları, müşteri muadil onayları ve simülasyon karar kayıtları ise uygulama akışı sırasında oluşur. Tarihsel sevkler istenen ürün üzerinden yapılmıştır. Farklı politikaları karşılaştırırken her politikanın kendi stok, açık sipariş, satın alma ve transfer akışını ayrı yürüt.
 
 ## Tahmin ve zaman bilgisi
 
