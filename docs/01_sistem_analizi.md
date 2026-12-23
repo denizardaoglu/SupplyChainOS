@@ -10,8 +10,7 @@ SupplyChainOS, 4 bölgesel depo (**İzmir**, **İstanbul Avrupa**, **İstanbul A
 - **Talep dinamikleri:** Hafta içi (özellikle Pazartesi ve Cuma) talep yükselir, günlerin yaklaşık yarısında sıfır talep görülür (aralıklı talep) ve yaz aylarında (Haziran–Ağustos) soğuk demleme ürünlerinde mevsimsel artış yaşanır.
 - **Temel karar ikilemi:** Bir depoda stok açığı oluştuğunda veya öngörüldüğünde; başka bir depodan transfer mi yapılmalı, tedarikçiden yeni satın alma mı geçilmeli, yoksa mevcut teslimat mı beklenmeli?
 
-## 1.2 MVP Kapsam Kararı (Sadeleştirme Gerekçesi)
-İlk tasarım taslağındaki 26 tabloluk geniş ERP kapsamı, tez odağını asıl katma değer olan **talep tahmini ve maliyet/süre duyarlı karar motorunda** toplamak amacıyla **18 çekirdek tabloya** sadeleştirilmiştir:
+## 1.2 MVP Kapsam Kararı
 
 | Bileşen | MVP Yaklaşımı | Korunan Akademik Değer |
 |---|---|---|
